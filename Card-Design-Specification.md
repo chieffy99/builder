@@ -1,78 +1,78 @@
-# 📋 เอกสารข้อกำหนดการออกแบบการ์ด
+# 📋 Card Design Specification
 **Dashboard Cards Design Specification**
 
 ---
 
-## 🎯 วัตถุประสงค์
+## 🎯 Objectives
 
-สร้างการ์ดที่สามารถใช้เป็น **box หน้าเว็บ** และรองรับ**การผสมการ์ด** ในชุดเดียวกัน โดยมีโครงสร้างที่ยืดหยุ่นและระบบควบคุมที่สมบูรณ์
+Create cards that can serve as **web page boxes** and support **card mixing** in the same system, with a flexible structure and complete controls.
 
 ---
 
-## 🏗️ โครงสร้างการ์ด (Card Structure)
+## 🏗️ Card Structure
 
-### **1. ส่วนประกอบหลัก**
+### **1. Main components**
 ```
 ┌─────────────────────────────────────┐
-│  📌 Card Header (ความสูงคงที่)      │
+│  📌 Card Header (fixed height)     │
 ├─────────────────────────────────────┤
 │                                     │
-│      📊 Card Body (ยืดหยุ่น)       │
+│      📊 Card Body (flexible)       │
 │                                     │
 ├─────────────────────────────────────┤
-│  ⚙️ Card Tools (ฝังในตัว)           │
+│  ⚙️ Card Tools (embedded)          │
 └─────────────────────────────────────┘
 ```
 
-### **2. Card Header (ส่วนหัว)**
-- **ความสูงคงที่:** 50px (ไม่เปลี่ยนตามการปรับขนาด)
-- **องค์ประกอบ:**
-  - ชื่อการ์ด (Card Title)
-  - ปุ่มควบคุม (Control Buttons)
-  - สถานะการล็อค (Lock Status)
+### **2. Card Header**
+- **Fixed height:** 50px (unchanged when resized)
+- **Components:**
+  - Card Title
+  - Control Buttons
+  - Lock Status
 
-### **3. Card Body (เนื้อหา)**
-- **ขนาดยืดหยุ่น:** ปรับตามการขยาย/หด
-- **เนื้อหา:** กราฟ, ตาราง, ข้อความ, หรือเนื้อหาจากภายนอก
-- **สัดส่วน:** ภายในไม่ใหญ่กว่าภายนอก
+### **3. Card Body**
+- **Flexible size:** adjusts when expanded or contracted
+- **Content:** graphs, tables, text, or external content
+- **Proportions:** the interior must not exceed the exterior
 
-### **4. Card Tools (เครื่องมือ)**
-- **ตำแหน่ง:** ฝังในส่วนหัว + Context Menu
-- **ประเภท:** ปุ่มหลัก, ปุ่มรอง, เมนูซ่อน
+### **4. Card Tools**
+- **Location:** embedded in the header + Context Menu
+- **Types:** primary buttons, secondary buttons, hidden menu
 
 ---
 
-## 🎨 การออกแบบรูปทรงและสีสรร
+## 🎨 Shape and color design
 
-### **1. รูปทรงพื้นฐาน**
+### **1. Basic shape**
 ```css
 .dashboard-card {
-    /* ขนาดพื้นฐาน */
+    /* Basic dimensions */
     min-width: 300px;
     min-height: 200px;
     max-width: 800px;
     max-height: 600px;
     
-    /* รูปทรง */
+    /* Shape */
     border-radius: 12px;
     border: 1px solid var(--border-light);
     
-    /* เงา */
+    /* Shadow */
     box-shadow: var(--card-shadow);
     backdrop-filter: blur(10px);
 }
 ```
 
-### **2. สีสรรและธีม**
-- **การ์ดปกติ:** พื้นหลังโปร่งแสง + ขอบอ่อน
-- **การ์ดที่เลือก:** ขอบเน้นสี + เงาเพิ่ม
-- **การ์ดผสม:** ขอบพิเศษ + ไล่สีเบาๆ
-- **การ์ดล็อค:** ขอบจุด + ไอคอนล็อค
+### **2. Colors and themes**
+- **Normal card:** translucent background + soft border
+- **Selected card:** accent border + additional shadow
+- **Mixed card:** special border + subtle gradient
+- **Locked card:** dotted border + lock icon
 
-### **3. ส่วนหัวการ์ด (Header Design)**
+### **3. Header Design**
 ```css
 .card-header {
-    height: 50px; /* คงที่ */
+    height: 50px; /* Fixed */
     padding: 10px 15px;
     background: linear-gradient(45deg, primary-color, secondary-color);
     display: flex;
@@ -83,7 +83,7 @@
 .card-title {
     font-size: 1rem;
     font-weight: 500;
-    max-width: 60%; /* ป้องกันชื่อยาวเกินไป */
+    max-width: 60%; /* Prevent excessively long titles */
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -95,36 +95,36 @@
 }
 
 .card-tool {
-    width: 24px; /* คงที่ */
-    height: 24px; /* คงที่ */
+    width: 24px; /* Fixed */
+    height: 24px; /* Fixed */
     border-radius: 4px;
-    /* สไตล์อื่นๆ */
+    /* Other styles */
 }
 ```
 
 ---
 
-## 🔧 ระบบการปรับขนาด (Responsive Scaling)
+## 🔧 Responsive Scaling
 
-### **1. หลักการปรับขนาด**
-- **ภายนอก ↔ ภายใน:** สัดส่วนใกล้เคียงกัน
-- **ป้องกัน:** ภายในใหญ่กว่าภายนอก (ยากต่อการอ่าน)
-- **วิธีการ:** CSS Grid + Flexbox
+### **1. Scaling principles**
+- **Exterior ↔ Interior:** similar proportions
+- **Prevent:** the interior from exceeding the exterior (difficult to read)
+- **Method:** CSS Grid + Flexbox
 
-### **2. การจัดการขนาด**
+### **2. Size management**
 ```css
 .card-body {
-    flex: 1; /* ขยายเต็มพื้นที่ที่เหลือ */
+    flex: 1; /* Fill the remaining space */
     padding: 15px;
-    overflow: auto; /* scroll ถ้าเนื้อหาเกิน */
+    overflow: auto; /* Scroll when content overflows */
     
-    /* กริดยืดหยุ่น */
+    /* Flexible grid */
     display: grid;
     grid-template-rows: auto 1fr;
     gap: 10px;
 }
 
-/* ขนาดขั้นต่ำ-สูงสุด */
+/* Minimum and maximum dimensions */
 .dashboard-card {
     min-width: 300px;
     min-height: 200px;
@@ -133,14 +133,14 @@
 }
 ```
 
-### **3. การปรับขนาดแบบ Aspect Ratio**
+### **3. Aspect Ratio scaling**
 ```css
 .card-maintain-ratio {
-    aspect-ratio: 16/9; /* หรืออัตราส่วนที่ต้องการ */
+    aspect-ratio: 16/9; /* Or the desired ratio */
 }
 
 .card-content {
-    /* เนื้อหาปรับตามขนาดการ์ด */
+    /* Content adjusts to card size */
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -149,39 +149,39 @@
 
 ---
 
-## 🖱️ ระบบเครื่องมือและการควบคุม
+## 🖱️ Tools and controls
 
-### **1. เครื่องมือฝังตัว (Embedded Tools)**
+### **1. Embedded Tools**
 
-#### **ปุ่มหลัก (Primary Buttons) - แสดงในส่วนหัว**
+#### **Primary Buttons — displayed in the header**
 ```html
 <div class="card-tools-primary">
-    <button class="card-tool" data-action="lock" title="ล็อค/ปลดล็อค">🔒</button>
-    <button class="card-tool" data-action="settings" title="ตั้งค่า">⚙️</button>
-    <button class="card-tool" data-action="close" title="ปิด">×</button>
+    <button class="card-tool" data-action="lock" title="Lock/unlock">🔒</button>
+    <button class="card-tool" data-action="settings" title="Settings">⚙️</button>
+    <button class="card-tool" data-action="close" title="Close">×</button>
 </div>
 ```
 
-#### **ปุ่มรอง (Secondary Buttons) - Context Menu**
+#### **Secondary Buttons — Context Menu**
 ```html
 <div class="context-menu">
-    <div class="context-menu-item" data-action="edit">แก้ไขการ์ด</div>
-    <div class="context-menu-item" data-action="mix">ผสมการ์ด</div>
-    <div class="context-menu-item" data-action="duplicate">คัดลอก</div>
-    <div class="context-menu-item" data-action="export">ส่งออก</div>
-    <div class="context-menu-item" data-action="delete">ลบ</div>
+    <div class="context-menu-item" data-action="edit">Edit card</div>
+    <div class="context-menu-item" data-action="mix">Mix cards</div>
+    <div class="context-menu-item" data-action="duplicate">Duplicate</div>
+    <div class="context-menu-item" data-action="export">Export</div>
+    <div class="context-menu-item" data-action="delete">Delete</div>
 </div>
 ```
 
-### **2. ระบบล็อคการ์ด (Card Locking System)**
+### **2. Card Locking System**
 
-#### **สถานะการล็อค**
-- **ปกติ:** เลื่อนได้, ปรับขนาดได้, แก้ไขได้
-- **ล็อค:** ไม่สามารถเลื่อน, ปรับขนาด, หรือแก้ไขได้
+#### **Lock states**
+- **Normal:** can move, resize, and edit
+- **Locked:** cannot move, resize, or edit
 
-#### **การแสดงสถานะ**
+#### **State presentation**
 ```css
-/* การ์ดล็อค */
+/* Locked card */
 .card-locked {
     border: 2px dashed #ff6b6b;
     cursor: not-allowed;
@@ -200,7 +200,7 @@
     z-index: 10;
 }
 
-/* ปิดการโต้ตอบ */
+/* Disable interaction */
 .card-locked .card-header {
     pointer-events: none;
 }
@@ -210,7 +210,7 @@
 }
 ```
 
-### **3. ปุ่มปรับขนาด (Resize Handle)**
+### **3. Resize Handle**
 ```css
 .resize-handle {
     position: absolute;
@@ -230,27 +230,27 @@
 
 ---
 
-## 💬 ระบบ Tooltip และการแสดงข้อมูล
+## 💬 Tooltip and information display
 
-### **1. หลักการ Tooltip**
-- **ขนาด:** auto-sizing ตามเนื้อหา (`fit-content`)
-- **Padding:** 3-5% ของขนาดตัวอักษร
-- **การปรากฏ:** หน่วงเวลา 400ms หลังเมาส์หยุด
-- **การหาย:** ทันทีที่เมาส์เขยับ
+### **1. Tooltip principles**
+- **Size:** auto-sizing according to content (`fit-content`)
+- **Padding:** 3-5% of font size
+- **Appearance:** 400ms delay after the mouse stops
+- **Disappearance:** immediately when the mouse moves
 
-### **2. การออกแบบ Tooltip**
+### **2. Tooltip design**
 ```css
 .tooltip {
     position: absolute;
     background: rgba(0, 0, 0, 0.9);
     color: white;
-    padding: calc(var(--font-size) * 0.05); /* 5% ของขนาดตัวอักษร */
+    padding: calc(var(--font-size) * 0.05); /* 5% of font size */
     border-radius: 6px;
     font-size: 0.9rem;
     white-space: nowrap;
     z-index: 9999;
     
-    /* การแสดง/ซ่อน */
+    /* Show/hide */
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -263,7 +263,7 @@
 }
 ```
 
-### **3. JavaScript สำหรับ Tooltip**
+### **3. JavaScript for Tooltip**
 ```javascript
 class TooltipManager {
     constructor() {
@@ -272,7 +272,7 @@ class TooltipManager {
     }
     
     showTooltip(element, text, delay = 400) {
-        this.hideTooltip(); // ซ่อน tooltip เดิม
+        this.hideTooltip(); // Hide the previous tooltip
         
         element.addEventListener('mouseenter', (e) => {
             this.tooltipTimer = setTimeout(() => {
@@ -296,7 +296,7 @@ class TooltipManager {
         
         document.body.appendChild(tooltip);
         
-        // คำนวณตำแหน่ง
+        // Calculate position
         const rect = tooltip.getBoundingClientRect();
         const posX = Math.min(x + 10, window.innerWidth - rect.width - 10);
         const posY = Math.max(y - rect.height - 10, 10);
@@ -321,12 +321,12 @@ class TooltipManager {
 
 ---
 
-## 📊 การนำเข้าข้อมูลจากภายนอก
+## 📊 External data import
 
-### **1. ระบบ Content Import**
-- **แหล่งข้อมูล:** HTML จากเว็บอื่น, JSON, API
-- **การประมวลผล:** แยกเนื้อหา + สคริปต์จำเป็น
-- **การป้องกัน:** Sanitize + Prefix ID
+### **1. Content Import system**
+- **Sources:** HTML from other websites, JSON, API
+- **Processing:** extract content + required scripts
+- **Protection:** Sanitize + Prefix ID
 
 ### **2. Content Adapter Pattern**
 ```javascript
@@ -337,24 +337,24 @@ class ContentAdapter {
     }
     
     importHTML(htmlContent) {
-        // แปลง ID ให้มี prefix
+        // Add an ID prefix
         const processedHTML = htmlContent.replace(
             /id="([^"]+)"/g, 
             `id="${this.prefix}$1"`
         );
         
-        // แยกเฉพาะเนื้อหาสำคัญ
+        // Extract only relevant content
         const parser = new DOMParser();
         const doc = parser.parseFromString(processedHTML, 'text/html');
         
-        // เก็บเฉพาะ content และ script ที่จำเป็น
+        // Retain only necessary content and scripts
         const essentials = doc.querySelectorAll('.content, .data, script[data-essential="true"]');
         
         return Array.from(essentials).map(el => el.outerHTML).join('');
     }
     
     searchAndImport(keyword) {
-        // ค้นหาเนื้อหาตามคำค้น
+        // Find content by search term
         return fetch(`/api/search?q=${keyword}`)
             .then(response => response.json())
             .then(results => {
@@ -368,26 +368,26 @@ class ContentAdapter {
 }
 ```
 
-### **3. การจัดการธีมและสไตล์**
+### **3. Theme and style management**
 ```css
-/* ธีมของระบบ - ใช้กับเนื้อหาที่นำเข้า */
+/* System theme — applied to imported content */
 .card-imported-content {
-    /* รีเซ็ตสไตล์ */
+    /* Reset styles */
     font-family: inherit;
     color: inherit;
     
-    /* ปรับให้เข้ากับธีมการ์ด */
+    /* Adapt to card theme */
     background: transparent;
     border: none;
 }
 
-/* ปิดสไตล์ที่ขัดแย้ง */
+/* Disable conflicting styles */
 .card-imported-content * {
     max-width: 100% !important;
     overflow-wrap: break-word;
 }
 
-/* ซ่อนองค์ประกอบที่ไม่ต้องการ */
+/* Hide unwanted elements */
 .card-imported-content .menu,
 .card-imported-content .navigation,
 .card-imported-content .footer {
@@ -397,22 +397,22 @@ class ContentAdapter {
 
 ---
 
-## 🔄 ความเข้ากันได้กับระบบผสมการ์ด
+## 🔄 Compatibility with card mixing
 
-### **1. Data Attributes สำหรับการผสม**
+### **1. Data Attributes for mixing**
 ```html
 <div class="dashboard-card" 
      data-card-id="card-001"
      data-card-type="chart"
      data-card-value="100"
      data-mixable="true">
-    <!-- เนื้อหาการ์ด -->
+    <!-- Card content -->
 </div>
 ```
 
-### **2. โครงสร้างรองรับการผสม**
+### **2. Structure supporting mixing**
 ```css
-/* การ์ดที่สามารถผสมได้ */
+/* Cards eligible for mixing */
 .card-mixable {
     border: 1px solid rgba(107, 138, 253, 0.3);
 }
@@ -422,14 +422,14 @@ class ContentAdapter {
     box-shadow: 0 0 15px rgba(107, 138, 253, 0.3);
 }
 
-/* การ์ดที่ถูกเลือกเพื่อผสม */
+/* Cards selected for mixing */
 .card-selected-for-mix {
     border: 2px solid var(--accent-primary);
     box-shadow: 0 0 20px rgba(107, 138, 253, 0.5);
     transform: scale(1.02);
 }
 
-/* การ์ดผสมแล้ว */
+/* Mixed card */
 .card-mixed {
     border: 2px solid #4caf50;
     background: linear-gradient(135deg, var(--bg-card), rgba(76, 175, 80, 0.1));
@@ -440,7 +440,7 @@ class ContentAdapter {
 
 ## 🎮 Mouse Control Integration
 
-### **1. Data Attributes สำหรับ Mouse Control**
+### **1. Data Attributes for Mouse Control**
 ```html
 <div class="dashboard-card" 
      data-mouse-role="draggable-card"
@@ -448,7 +448,7 @@ class ContentAdapter {
      data-mouse-hover="card-tooltip">
     
     <div class="card-header" data-mouse-role="drag-handle">
-        <h3 class="card-title">ชื่อการ์ด</h3>
+        <h3 class="card-title">Card Title</h3>
         <div class="card-tools">
             <button data-mouse-role="lock-toggle">🔒</button>
             <button data-mouse-role="card-close">×</button>
@@ -456,7 +456,7 @@ class ContentAdapter {
     </div>
     
     <div class="card-body" data-mouse-role="content-area">
-        <!-- เนื้อหา -->
+        <!-- Content -->
     </div>
     
     <div class="resize-handle" data-mouse-role="resize-handle"></div>
@@ -497,7 +497,7 @@ const cardMouseBehaviors = {
 
 ## 📱 Responsive Design
 
-### **1. การปรับตัวตามหน้าจอ**
+### **1. Adapting to screen size**
 ```css
 /* Desktop */
 @media (min-width: 1024px) {
@@ -550,7 +550,7 @@ const cardMouseBehaviors = {
 
 ---
 
-## 🚀 การนำไปใช้งาน
+## 🚀 Implementation
 
 ### **1. HTML Template**
 ```html
@@ -621,50 +621,50 @@ class CardFactory {
 
 ---
 
-## 📋 Checklist การพัฒนา
+## 📋 Development checklist
 
-### **Phase 1: การ์ดพื้นฐาน**
-- [ ] สร้างโครงสร้าง HTML Template
-- [ ] เขียน CSS สำหรับรูปทรงและธีม
-- [ ] ระบบปรับขนาดและ responsive
-- [ ] ปุ่มควบคุมพื้นฐาน (ปิด, ตั้งค่า)
+### **Phase 1: Basic cards**
+- [ ] Create the HTML Template structure
+- [ ] Write CSS for shapes and themes
+- [ ] Resize and responsive system
+- [ ] Basic controls (close, settings)
 
-### **Phase 2: ระบบล็อคและเครื่องมือ**
-- [ ] ระบบล็อค/ปลดล็อคการ์ด
-- [ ] Context Menu และเครื่องมือเพิ่มเติม
-- [ ] ระบบ Tooltip แบบ smart
-- [ ] การจัดการสถานะการ์ด
+### **Phase 2: Locking and tools**
+- [ ] Card lock/unlock system
+- [ ] Context Menu and additional tools
+- [ ] Smart Tooltip system
+- [ ] Card state management
 
-### **Phase 3: การนำเข้าเนื้อหา**
+### **Phase 3: Content import**
 - [ ] Content Adapter System
 - [ ] HTML Sanitization
 - [ ] ID Prefixing System
-- [ ] Search และ Import API
+- [ ] Search and Import API
 
-### **Phase 4: ความเข้ากันได้**
-- [ ] Integration กับ Mouse Control
-- [ ] Support สำหรับระบบผสมการ์ด
-- [ ] Data Attributes และ Metadata
+### **Phase 4: Compatibility**
+- [ ] Integration with Mouse Control
+- [ ] Support for card mixing
+- [ ] Data Attributes and Metadata
 - [ ] Performance Optimization
 
 ---
 
-## 💾 ระบบจัดการข้อมูล (Data I/O Management System)
+## 💾 Data I/O Management System
 
-### **1. หลักการจัดการข้อมูล**
+### **1. Data management principles**
 
 #### **Input Data Sources**
-- **Static Data:** JSON, CSV, XML ที่อัปโหลดเข้ามา
+- **Static Data:** uploaded JSON, CSV, XML
 - **Dynamic Data:** API calls, Real-time streams, Database queries
-- **User Input:** ฟอร์มข้อมูล, การแก้ไขโดยตรง
-- **External Content:** การนำเข้าจากเว็บไซต์อื่น
-- **Mixed Data:** ข้อมูลจากการผสมการ์ด
+- **User Input:** data forms, direct edits
+- **External Content:** imports from other websites
+- **Mixed Data:** data from card mixing
 
 #### **Output Data Types**
-- **Visual Output:** กราฟ, ตาราง, รายงาน
-- **Processed Data:** ข้อมูลที่ผ่านการคำนวณ
+- **Visual Output:** graphs, tables, reports
+- **Processed Data:** computed data
 - **Export Formats:** JSON, CSV, PDF, Image
-- **Share Data:** ลิงก์, Embed code, API endpoint
+- **Share Data:** links, Embed code, API endpoint
 
 ### **2. Card Data Schema**
 
@@ -701,10 +701,10 @@ const CardDataSchema = {
     
     // Input Data
     inputData: {
-        raw: [], // ข้อมูลดิบ
-        processed: [], // ข้อมูลที่ผ่านการประมวลผล
-        schema: {}, // โครงสร้างข้อมูล
-        validation: {} // กฎการตรวจสอบ
+        raw: [], // Raw data
+        processed: [], // Processed data
+        schema: {}, // Data structure
+        validation: {} // Validation rules
     },
     
     // Output Configuration
@@ -728,8 +728,8 @@ const CardDataSchema = {
     // Mixed Card Information
     mixInfo: {
         isMixed: false,
-        parentCards: [], // การ์ดต้นทาง
-        mixFormula: '', // สูตรการผสม
+        parentCards: [], // Source cards
+        mixFormula: '', // Mixing formula
         mixType: 'sum|avg|ratio|custom'
     },
     
@@ -743,7 +743,7 @@ const CardDataSchema = {
 };
 ```
 
-### **3. ระบบ Input Data Management**
+### **3. Input Data Management system**
 
 #### **Data Input Types**
 ```javascript
@@ -753,7 +753,7 @@ class DataInputManager {
         this.inputSources = new Map();
     }
     
-    // การอัปโหลดไฟล์
+    // File upload
     async uploadFile(file, options = {}) {
         const {
             format = 'auto', // csv, json, xlsx
@@ -775,7 +775,7 @@ class DataInputManager {
         }
     }
     
-    // การเชื่อมต่อ API
+    // API connection
     async connectAPI(config) {
         const {
             url,
@@ -796,11 +796,11 @@ class DataInputManager {
             status: 'connected'
         });
         
-        // เริ่มต้นการดึงข้อมูล
+        // Start data retrieval
         return this.fetchAPIData(sourceId);
     }
     
-    // การป้อนข้อมูลด้วยมือ
+    // Manual data entry
     setupManualInput(schema) {
         return {
             type: 'manual',
@@ -813,7 +813,7 @@ class DataInputManager {
         };
     }
     
-    // การรับข้อมูลจากการ์ดอื่น
+    // Receive data from other cards
     connectToCard(sourceCardId, dataPath = '') {
         const sourceCard = CardRegistry.get(sourceCardId);
         if (!sourceCard) {
@@ -838,7 +838,7 @@ class DataTransformPipeline {
         this.transforms = [];
     }
     
-    // เพิ่มการแปลงข้อมูล
+    // Add a data transformation
     addTransform(type, config) {
         const transform = {
             id: `transform-${Date.now()}`,
@@ -851,7 +851,7 @@ class DataTransformPipeline {
         return transform.id;
     }
     
-    // ประมวลผลข้อมูล
+    // Process data
     async process(inputData) {
         let data = [...inputData];
         
@@ -860,7 +860,7 @@ class DataTransformPipeline {
                 data = await this.applyTransform(data, transform);
             } catch (error) {
                 console.error(`Transform ${transform.type} failed:`, error);
-                // ตัดสินใจว่าจะข้ามหรือหยุด
+                // Decide whether to skip or stop
                 if (transform.config.required) {
                     throw error;
                 }
@@ -870,7 +870,7 @@ class DataTransformPipeline {
         return data;
     }
     
-    // ประเภทการแปลงข้อมูล
+    // Data transformation types
     async applyTransform(data, transform) {
         switch (transform.type) {
             case 'filter':
@@ -896,7 +896,7 @@ class DataTransformPipeline {
         }
     }
     
-    // ตัวอย่างการแปลงข้อมูล
+    // Data transformation example
     filterData(data, config) {
         const { field, operator, value } = config;
         
@@ -919,7 +919,7 @@ class DataTransformPipeline {
         const { groupBy, aggregations } = config;
         const grouped = new Map();
         
-        // จัดกลุ่มข้อมูล
+        // Group data
         data.forEach(row => {
             const groupKey = groupBy.map(field => row[field]).join('|');
             
@@ -929,16 +929,16 @@ class DataTransformPipeline {
             grouped.get(groupKey).push(row);
         });
         
-        // คำนวณค่า aggregate
+        // Compute aggregate values
         return Array.from(grouped.entries()).map(([groupKey, rows]) => {
             const result = {};
             
-            // เก็บค่า groupBy fields
+            // Retain groupBy field values
             groupBy.forEach((field, index) => {
                 result[field] = groupKey.split('|')[index];
             });
             
-            // คำนวณ aggregations
+            // Compute aggregations
             aggregations.forEach(({ field, method, alias }) => {
                 const values = rows.map(row => parseFloat(row[field]) || 0);
                 
@@ -967,7 +967,7 @@ class DataTransformPipeline {
 }
 ```
 
-### **4. ระบบ Output Data Management**
+### **4. Output Data Management system**
 
 #### **Output Formats & Export**
 ```javascript
@@ -977,7 +977,7 @@ class DataOutputManager {
         this.outputFormats = new Map();
     }
     
-    // ส่งออกข้อมูลเป็น JSON
+    // Export data as JSON
     exportJSON(data, options = {}) {
         const {
             pretty = true,
@@ -999,7 +999,7 @@ class DataOutputManager {
             JSON.stringify(exportData);
     }
     
-    // ส่งออกเป็น CSV
+    // Export as CSV
     exportCSV(data, options = {}) {
         const {
             delimiter = ',',
@@ -1021,7 +1021,7 @@ class DataOutputManager {
         data.forEach(row => {
             const values = headers.map(header => {
                 const value = row[header];
-                // Escape values ที่มี delimiter หรือ quotes
+                // Escape values containing delimiters or quotes
                 if (String(value).includes(delimiter) || String(value).includes('"')) {
                     return `"${String(value).replace(/"/g, '""')}"`;
                 }
@@ -1033,7 +1033,7 @@ class DataOutputManager {
         return csv;
     }
     
-    // ส่งออกเป็นรูปภาพ
+    // Export as an image
     async exportImage(format = 'png', options = {}) {
         const {
             width = 800,
@@ -1049,7 +1049,7 @@ class DataOutputManager {
         });
     }
     
-    // สร้าง API endpoint สำหรับข้อมูล
+    // Create an API endpoint for data
     createAPIEndpoint(config = {}) {
         const {
             format = 'json',
@@ -1067,7 +1067,7 @@ class DataOutputManager {
             format: format,
             config: config,
             
-            // ข้อมูลสถิติ
+            // Statistics
             stats: {
                 accessCount: 0,
                 lastAccessed: null,
@@ -1075,7 +1075,7 @@ class DataOutputManager {
             }
         };
         
-        // ลงทะเบียน endpoint
+        // Register endpoint
         APIEndpointRegistry.register(endpointId, endpoint);
         
         return endpoint;
@@ -1083,7 +1083,7 @@ class DataOutputManager {
 }
 ```
 
-### **5. ระบบ Sharing และ Collaboration**
+### **5. Sharing and Collaboration system**
 
 #### **Card Sharing System**
 ```javascript
@@ -1092,7 +1092,7 @@ class CardSharingManager {
         this.cardId = cardId;
     }
     
-    // สร้างลิงก์แชร์
+    // Create a sharing link
     createShareLink(options = {}) {
         const {
             permissions = ['view'],
@@ -1115,7 +1115,7 @@ class CardSharingManager {
             lastAccessed: null
         };
         
-        // บันทึกการตั้งค่าการแชร์
+        // Save sharing settings
         ShareRegistry.set(shareId, shareConfig);
         
         return {
@@ -1126,7 +1126,7 @@ class CardSharingManager {
         };
     }
     
-    // สร้าง embed code
+    // Create embed code
     generateEmbedCode(shareId, options = {}) {
         const {
             width = 600,
@@ -1152,7 +1152,7 @@ class CardSharingManager {
         }
     }
     
-    // จัดการสิทธิ์การเข้าถึง
+    // Manage access permissions
     setPermissions(shareId, userId, permissions) {
         const share = ShareRegistry.get(shareId);
         if (!share) {
@@ -1174,7 +1174,7 @@ class CardSharingManager {
 }
 ```
 
-### **6. ระบบ Mixed Cards Data Management**
+### **6. Mixed Cards Data Management system**
 
 #### **Data Mixing Strategies**
 ```javascript
@@ -1185,50 +1185,50 @@ class MixedCardDataManager {
     }
     
     initializeStrategies() {
-        // การรวมข้อมูลแบบ Sum
+        // Sum aggregation
         this.mixingStrategies.set('sum', {
-            name: 'Sum (รวม)',
-            description: 'รวมค่าข้อมูลจากทุกการ์ด',
+            name: 'Sum',
+            description: 'Sum data values from all cards',
             apply: (datasets) => this.sumStrategy(datasets),
             requirements: ['numeric-data']
         });
         
-        // การรวมข้อมูลแบบ Average
+        // Average aggregation
         this.mixingStrategies.set('average', {
-            name: 'Average (ค่าเฉลี่ย)',
-            description: 'คำนวณค่าเฉลี่ยจากทุกการ์ด',
+            name: 'Average',
+            description: 'Calculate the average across all cards',
             apply: (datasets) => this.averageStrategy(datasets),
             requirements: ['numeric-data']
         });
         
-        // การรวมข้อมูลแบบ Merge
+        // Merge aggregation
         this.mixingStrategies.set('merge', {
-            name: 'Merge (รวมตาราง)',
-            description: 'รวมตารางข้อมูลตาม key fields',
+            name: 'Merge',
+            description: 'Merge data tables by key fields',
             apply: (datasets, config) => this.mergeStrategy(datasets, config),
             requirements: ['table-data', 'common-fields']
         });
         
-        // การรวมข้อมูลแบบ Compare
+        // Compare aggregation
         this.mixingStrategies.set('compare', {
-            name: 'Compare (เปรียบเทียบ)',
-            description: 'แสดงข้อมูลเปรียบเทียบแบบ side-by-side',
+            name: 'Compare',
+            description: 'Display side-by-side data comparisons',
             apply: (datasets) => this.compareStrategy(datasets),
             requirements: ['compatible-structure']
         });
     }
     
-    // ผสมข้อมูลการ์ด
+    // Mix card data
     async mixCardData(sourceCardIds, strategy, config = {}) {
-        // ดึงข้อมูลจากการ์ดต้นทาง
+        // Retrieve data from source cards
         const datasets = await Promise.all(
             sourceCardIds.map(cardId => this.getCardData(cardId))
         );
         
-        // ตรวจสอบความเข้ากันได้
+        // Verify compatibility
         this.validateDataCompatibility(datasets, strategy);
         
-        // ใช้กลยุทธ์การผสมข้อมูล
+        // Apply the mixing strategy
         const mixingFunction = this.mixingStrategies.get(strategy);
         if (!mixingFunction) {
             throw new Error(`Unknown mixing strategy: ${strategy}`);
@@ -1236,7 +1236,7 @@ class MixedCardDataManager {
         
         const result = await mixingFunction.apply(datasets, config);
         
-        // สร้างข้อมูล metadata สำหรับการ์ดผสม
+        // Create metadata for the mixed card
         const metadata = {
             sourceCards: sourceCardIds,
             strategy: strategy,
@@ -1252,16 +1252,16 @@ class MixedCardDataManager {
         };
     }
     
-    // กลยุทธ์การรวมแบบ Sum
+    // Sum aggregation strategy
     sumStrategy(datasets) {
-        // หาโครงสร้างข้อมูลที่เหมือนกัน
+        // Find matching data structures
         const commonStructure = this.findCommonStructure(datasets);
         
         return commonStructure.map(fieldConfig => {
             const { field, type } = fieldConfig;
             
             if (type === 'numeric') {
-                // รวมค่าตัวเลข
+                // Sum numeric values
                 const sum = datasets.reduce((total, dataset) => {
                     const value = this.getFieldValue(dataset, field);
                     return total + (parseFloat(value) || 0);
@@ -1269,7 +1269,7 @@ class MixedCardDataManager {
                 
                 return { field, value: sum, type: 'calculated' };
             } else {
-                // สำหรับข้อมูลประเภทอื่น ใช้ค่าจากการ์ดแรก
+                // For other data types, use the first card's value
                 return { 
                     field, 
                     value: this.getFieldValue(datasets[0], field), 
@@ -1279,7 +1279,7 @@ class MixedCardDataManager {
         });
     }
     
-    // กลยุทธ์การรวมแบบ Merge
+    // Merge aggregation strategy
     mergeStrategy(datasets, config) {
         const { joinType = 'inner', keyFields = [] } = config;
         
@@ -1287,10 +1287,10 @@ class MixedCardDataManager {
             throw new Error('Key fields required for merge strategy');
         }
         
-        // เริ่มจากชุดข้อมูลแรก
+        // Start with the first dataset
         let result = [...datasets[0]];
         
-        // ผสมชุดข้อมูลทีละชุด
+        // Mix datasets one at a time
         for (let i = 1; i < datasets.length; i++) {
             result = this.joinDatasets(result, datasets[i], keyFields, joinType);
         }
@@ -1298,7 +1298,7 @@ class MixedCardDataManager {
         return result;
     }
     
-    // การ Join ข้อมูล
+    // Join data
     joinDatasets(left, right, keyFields, joinType) {
         const result = [];
         
@@ -1313,25 +1313,25 @@ class MixedCardDataManager {
                 });
             });
         }
-        // เพิ่ม joinType อื่นๆ ตามต้องการ
+        // Add other joinType values as needed
         
         return result;
     }
 }
 ```
 
-### **7. ระบบ Real-time Data และ Node Communication**
+### **7. Real-time Data and Node Communication system**
 
 #### **Node-like Communication System**
 ```javascript
 class CardNodeSystem {
     constructor() {
-        this.nodes = new Map(); // การ์ดทั้งหมด
-        this.connections = new Map(); // การเชื่อมต่อระหว่างการ์ด
-        this.dataFlows = new Map(); // การไหลของข้อมูล
+        this.nodes = new Map(); // All cards
+        this.connections = new Map(); // Connections between cards
+        this.dataFlows = new Map(); // Data flow
     }
     
-    // ลงทะเบียนการ์ดเป็น node
+    // Register a card as a node
     registerNode(cardId, config = {}) {
         const node = {
             id: cardId,
@@ -1350,7 +1350,7 @@ class CardNodeSystem {
         return node;
     }
     
-    // เชื่อมต่อการ์ด (output -> input)
+    // Connect cards (output -> input)
     connectCards(fromCardId, toCardId, config = {}) {
         const {
             outputPort = 'default',
@@ -1369,7 +1369,7 @@ class CardNodeSystem {
             filter: filter,
             active: true,
             
-            // สถิติ
+            // Statistics
             stats: {
                 messagesCount: 0,
                 lastMessage: null,
@@ -1379,7 +1379,7 @@ class CardNodeSystem {
         
         this.connections.set(connectionId, connection);
         
-        // อัปเดต node connections
+        // Update node connections
         const fromNode = this.nodes.get(fromCardId);
         const toNode = this.nodes.get(toCardId);
         
@@ -1392,7 +1392,7 @@ class CardNodeSystem {
         }
     }
     
-    // ส่งข้อมูลผ่าน connection
+    // Send data through a connection
     async sendData(fromCardId, data, port = 'default') {
         const fromNode = this.nodes.get(fromCardId);
         if (!fromNode) {
@@ -1410,26 +1410,26 @@ class CardNodeSystem {
             return;
         }
         
-        // ประมวลผลข้อมูลตาม connection config
+        // Process data according to connection config
         let processedData = data;
         
-        // ใช้ filter ถ้ามี
+        // Apply filter if present
         if (connection.filter) {
             processedData = await this.applyFilter(processedData, connection.filter);
         }
         
-        // ใช้ transform ถ้ามี
+        // Apply transform if present
         if (connection.transform) {
             processedData = await this.applyTransform(processedData, connection.transform);
         }
         
-        // ส่งข้อมูลไปยัง destination node
+        // Send data to the destination node
         const toNode = this.nodes.get(connection.to.cardId);
         if (toNode && toNode.onDataReceived) {
             await toNode.onDataReceived(processedData, connection.to.port);
         }
         
-        // อัปเดตสถิติ
+        // Update statistics
         connection.stats.messagesCount++;
         connection.stats.lastMessage = new Date().toISOString();
         
@@ -1478,10 +1478,10 @@ class CardNodeSystem {
             if (!stream.active) return;
             
             try {
-                // ดึงข้อมูลจาก source
+                // Retrieve data from source
                 const data = await this.fetchStreamData(stream.source);
                 
-                // ส่งข้อมูลไปยังการ์ด
+                // Send data to the card
                 await this.sendData(stream.cardId, data);
                 
                 stream.lastData = data;
@@ -1492,23 +1492,23 @@ class CardNodeSystem {
             } catch (error) {
                 console.error(`Stream ${streamId} error:`, error);
                 
-                // Retry หรือหยุด stream ตามการตั้งค่า
+                // Retry or stop the stream according to settings
                 if (stream.retryCount < 3) {
                     stream.retryCount = (stream.retryCount || 0) + 1;
-                    setTimeout(fetchData, stream.interval * 2); // เพิ่ม delay
+                    setTimeout(fetchData, stream.interval * 2); // Increase delay
                 } else {
                     this.stopStream(streamId);
                 }
             }
         };
         
-        // เริ่มต้น stream
+        // Start stream
         fetchData();
     }
 }
 ```
 
-### **8. การบันทึกและจัดเก็บข้อมูล**
+### **8. Saving and storing data**
 
 #### **Data Storage Strategy**
 ```javascript
@@ -1524,7 +1524,7 @@ class CardDataStorage {
         this.defaultBackend = 'indexeddb';
     }
     
-    // บันทึกข้อมูลการ์ด
+    // Save card data
     async saveCard(cardData, options = {}) {
         const {
             backend = this.defaultBackend,
@@ -1533,23 +1533,23 @@ class CardDataStorage {
         } = options;
         
         try {
-            // เตรียมข้อมูลสำหรับบันทึก
+            // Prepare data for saving
             const saveData = {
                 ...cardData,
                 savedAt: new Date().toISOString(),
                 version: this.incrementVersion(cardData.version || '1.0.0')
             };
             
-            // บีบอัดข้อมูลถ้าต้องการ
+            // Compress data if requested
             if (compress && saveData.inputData.raw.length > 1000) {
                 saveData.inputData.raw = await this.compressData(saveData.inputData.raw);
                 saveData.compressed = true;
             }
             
-            // บันทึกข้อมูลหลัก
+            // Save the main data
             await this.storageBackends[backend].save(saveData.id, saveData);
             
-            // สร้าง backup ถ้าต้องการ
+            // Create a backup if requested
             if (backup) {
                 await this.createBackup(saveData);
             }
@@ -1567,7 +1567,7 @@ class CardDataStorage {
         }
     }
     
-    // โหลดข้อมูลการ์ด
+    // Load card data
     async loadCard(cardId, options = {}) {
         const {
             backend = this.defaultBackend,
@@ -1577,12 +1577,12 @@ class CardDataStorage {
         try {
             let cardData = await this.storageBackends[backend].load(cardId);
             
-            // โหลดเวอร์ชันเฉพาะถ้าระบุ
+            // Load the specified version if provided
             if (version !== 'latest') {
                 cardData = await this.loadSpecificVersion(cardId, version);
             }
             
-            // ขยายข้อมูลถ้าถูกบีบอัด
+            // Decompress data if compressed
             if (cardData.compressed) {
                 cardData.inputData.raw = await this.decompressData(cardData.inputData.raw);
             }
@@ -1595,7 +1595,7 @@ class CardDataStorage {
         }
     }
     
-    // ระบบ Version Control
+    // Version Control system
     async createSnapshot(cardId, description = '') {
         const cardData = await this.loadCard(cardId);
         
@@ -1615,7 +1615,7 @@ class CardDataStorage {
         return snapshot;
     }
     
-    // Export/Import การ์ด
+    // Export/Import cards
     async exportCard(cardId, format = 'json') {
         const cardData = await this.loadCard(cardId);
         
@@ -1658,7 +1658,7 @@ class CardDataStorage {
                 throw new Error(`Unsupported import format: ${format}`);
         }
         
-        // สร้าง ID ใหม่หรือใช้ ID เดิม
+        // Create a new ID or use the existing ID
         const newCardId = `card-${Date.now()}`;
         cardData.id = newCardId;
         cardData.importedAt = new Date().toISOString();
