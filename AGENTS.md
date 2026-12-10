@@ -211,3 +211,7 @@ With this file in place, Codex can:
 4. Log every change for you to review  
 
 No jargon, no hidden steps—just drop **AGENTS.md** and let Codex get to work.  
+
+## Repository documentation language — owner direction 2026-12-10
+
+Use English as the primary language for repository documentation and future uploaded research records so that international readers and agents across systems can use them. Preserve code, equations, identifiers, measured values, references, and original evidence. Thai conversation and original quotations or archived sources remain separate from English documentation. This language policy changes neither code behavior nor repository access or publication rights.
