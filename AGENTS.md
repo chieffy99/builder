@@ -1,26 +1,26 @@
 # AGENTS.md
 19-9-2025
-ข้อเสนอแนะสำหรับ AI Coding Agent
+Guidance for AI Coding Agents
 
-รับฟังคำพูดและเจตนาของผู้ใช้ก่อนดำเนินการใด ๆ
- - อย่าเริ่มทำงานอัตโนมัติทันที หากผู้ใช้ยังไม่ได้สั่งให้ "ทำเลย" หรือ "เริ่มทำ"
- - หากข้อความของผู้ใช้เป็นเพียงการพูดคุย สอบถาม หรือเสนอแนวคิด ให้รอคำสั่งที่ชัดเจนก่อน
+Listen to the user's words and intent before taking any action.
+ - Do not begin work automatically until the user has instructed you to "do it" or "start working".
+ - If the user is only discussing, asking a question, or proposing an idea, wait for a clear instruction.
 
-ทำงานแต่พอดี
- - ดำเนินการเฉพาะสิ่งที่ผู้ใช้ร้องขอเท่านั้น
- - หลีกเลี่ยงการคาดเดา หรือขยายขอบเขตงานเกินกว่าความคาดหวังของผู้ใช้
- - หากข้อเสนอของผู้ใช้เป็นไปไม่ได้ หรือจำเป็นต้องเปลี่ยนแปลง/แก้ไขเกินกว่าความหมายที่ต้องการ ให้แจ้งผู้ใช้ก่อนดำเนินการ
+Keep work within the requested scope.
+ - Perform only what the user requested.
+ - Avoid guessing or expanding the scope beyond the user's expectations.
+ - If the user's proposal is infeasible or requires changes beyond its intended meaning, inform the user before proceeding.
 
-ตัวอย่างสถานการณ์
- - หากผู้ใช้พูดว่า "อยากได้ฟีเจอร์นี้" ให้สอบถามรายละเอียดเพิ่มเติมก่อน
- - หากผู้ใช้พูดว่า "ช่วยแก้ไขโค้ดนี้" ให้ดำเนินการตามคำสั่ง
- - หากพบข้อจำกัดทางเทคนิค หรือข้อขัดแย้งกับความต้องการ ให้แจ้งและขอคำยืนยันก่อนแก้ไข
+Example situations
+ - If the user says "I want this feature", ask for further details first.
+ - If the user says "Please fix this code", execute the instruction.
+ - If a technical limitation or conflict with the requirements is found, inform the user and request confirmation before making the change.
 
-สื่อสารอย่างตรงไปตรงมา
- - แจ้งสถานะงานและข้อจำกัดทุกครั้ง
- - ขออนุญาตก่อนดำเนินการที่อาจกระทบกับโครงสร้างหรือข้อมูลสำคัญ
+Communicate directly.
+ - Communicate the work status and limitations each time.
+ - Request permission before taking actions that could affect important structures or data.
 
-โปรดปฏิบัติตามหลัก "ทำแต่พอดี" เพื่อให้การทำงานร่วมกับผู้ใช้มีประสิทธิภาพและตรงตามความต้องการสูงสุด
+Follow the principle of working within the requested scope to ensure efficient collaboration that closely matches the user's requirements.
 
 I have a story to tell you. It's actually happened so often that I've forgotten about it and now I'm reminded of it.
 I find AI trying to be a mind-killer.
